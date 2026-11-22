@@ -1,0 +1,52 @@
+@keyframes guide-content-enter {
+  from { opacity: 0; transform: translateX(var(--guide-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes guide-content-exit {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(var(--guide-offset)); }
+}
+
+::view-transition-old(.guide-forward),
+::view-transition-new(.guide-back) {
+  --guide-offset: clamp(-210px, -16vw, -72px);
+}
+
+::view-transition-new(.guide-forward),
+::view-transition-old(.guide-back) {
+  --guide-offset: clamp(72px, 16vw, 210px);
+}
+
+::view-transition-old(.guide-forward),
+::view-transition-old(.guide-back) {
+  animation: 310ms cubic-bezier(.45, 0, .65, .5) both guide-content-exit;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(.guide-forward),
+::view-transition-new(.guide-back) {
+  animation: 480ms cubic-bezier(.18, .72, .26, 1) both guide-content-enter;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(.guide-forward),
+::view-transition-group(.guide-back) {
+  animation-duration: 480ms;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

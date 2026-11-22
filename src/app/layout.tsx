@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope, Tenor_Sans } from 'next/font/google';
-import { buildJsonLd, DESCRIPTION, GOOGLE_VERIFICATION, KEYWORDS, NOINDEX, SITE_NAME, siteOrigin, siteUrl, TITLE, YANDEX_VERIFICATION } from '@/lib/seo';
+import { DESCRIPTION, GOOGLE_VERIFICATION, NOINDEX, SITE_NAME, siteOrigin, siteUrl, TITLE, YANDEX_VERIFICATION } from '@/lib/seo';
 import './globals.css';
+import './section-transition.css';
 
 const tenor = Tenor_Sans({ subsets: ['latin', 'cyrillic'], weight: '400', variable: '--font-tenor', display: 'swap' });
 const manrope = Manrope({ subsets: ['latin', 'cyrillic'], weight: ['400', '500', '600', '700'], variable: '--font-manrope', display: 'swap' });
@@ -14,7 +15,6 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   category: 'real estate',
-  keywords: KEYWORDS,
   alternates: { canonical: SITE_URL },
   formatDetection: { telephone: false, address: false, email: false },
   openGraph: {
@@ -60,7 +60,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru" className={`${tenor.variable} ${manrope.variable}`}>
       <body>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }} />
       </body>
     </html>
   );

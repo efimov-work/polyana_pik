@@ -19,7 +19,7 @@ export default function Why() {
       <div>
         <div style={{ fontSize: 15, fontWeight: 600, color: '#E39A62', marginBottom: 24 }}>Почему сейчас</div>
         <h2 style={{ margin: 0, fontFamily: 'var(--fd)', fontWeight: 400, fontSize: 'clamp(34px,4.4vw,60px)', lineHeight: 1.08, textWrap: 'balance' }}>
-          Единственный комплекс Поляны под управлением Hilton, где апартаменты можно купить{' '}
+          Апартаменты с гостиничной инфраструктурой можно купить{' '}
           <em style={{ color: '#F0B07E' }}>в собственность</em>
         </h2>
         <div style={{ marginTop: 48, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,220px),1fr))', gap: '36px 48px' }}>

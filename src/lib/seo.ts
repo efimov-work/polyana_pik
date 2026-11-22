@@ -8,29 +8,18 @@ export const SITE_NAME = 'Поляна Пик';
 export const YANDEX_VERIFICATION = process.env.YANDEX_VERIFICATION || undefined;
 export const GOOGLE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || undefined;
 
-export const NOINDEX = process.env.SITE_NOINDEX === '1';
+export const NOINDEX = process.env.SITE_NOINDEX === '1' || siteOrigin() === DEFAULT_SITE_URL;
 
-export const TITLE = 'Поляна Пик: апартаменты в Красной Поляне под управлением Hilton';
+export const TITLE = 'Поляна Пик: купить апартаменты в Красной Поляне';
 export const DESCRIPTION =
-  'Апартаменты, пентхаусы и шале в комплексе «Поляна Пик» в центре Красной Поляны. Отделка, мебель и техника в цене, рассрочка 0% на 3 года с взносом 15%, сделка по 214-ФЗ. Пришлём свободные лоты и цены.';
-
-export const KEYWORDS = [
-  'апартаменты в Красной Поляне',
-  'купить апартаменты в Красной Поляне',
-  'апартаменты в Сочи с доходом',
-  'пентхаус в Красной Поляне',
-  'шале в Красной Поляне',
-  'апартаменты под управлением Hilton',
-  'коммерческая недвижимость Красная Поляна',
-  'рассрочка от застройщика',
-  SITE_NAME
-];
+  'Апартаменты, пентхаусы и шале в комплексе «Поляна Пик» на улице Защитников Кавказа, 77. Планировки, сервисы и условия покупки. Запросите свободные лоты и цены.';
 
 export function siteOrigin(): string {
   const raw = (process.env.NEXT_PUBLIC_SITE_URL || '').trim();
   if (!raw) return DEFAULT_SITE_URL;
   try {
-    return new URL(raw).origin;
+    const url = new URL(raw);
+    return ['http:', 'https:'].includes(url.protocol) ? url.origin : DEFAULT_SITE_URL;
   } catch {
     return DEFAULT_SITE_URL;
   }

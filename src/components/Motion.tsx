@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 
 const EASE = 'cubic-bezier(.2,.7,.2,1)';
+const REVEAL_BUFFER = 160;
 
 type Pending = { el: Element; fn: () => void };
 
@@ -11,30 +12,30 @@ export default function Motion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let pending: Pending[] = [];
-    const top = (el: Element) => el.getBoundingClientRect().top;
+    const running = new Set<Animation>();
+    const clipTargets = new Set(document.querySelectorAll<HTMLElement>('[data-clip]'));
+    const revealOrder = new Map<HTMLElement, number>();
 
-    document.querySelectorAll<HTMLElement>('[data-clip]').forEach((el) => {
-      if (top(el) < window.innerHeight) return;
+    const play = (el: Element, frames: Keyframe[], options: KeyframeAnimationOptions) => {
+      const animation = el.animate(frames, { ...options, fill: 'backwards' });
+      running.add(animation);
+      const forget = () => running.delete(animation);
+      animation.finished.then(forget, forget);
+    };
+
+    clipTargets.forEach((el) => {
       const round = `round ${Number(el.dataset.clip) || 0}px`;
-      const hidden = `inset(100% 0 0 0 ${round})`;
-      el.style.clipPath = hidden;
       pending.push({
         el,
-        fn: () => {
-          const anim = el.animate([{ clipPath: hidden }, { clipPath: `inset(0 0 0 0 ${round})` }], {
+        fn: () => play(
+          el,
+          [{ clipPath: `inset(100% 0 0 0 ${round})` }, { clipPath: `inset(0 0 0 0 ${round})` }],
+          {
             duration: 1300,
-            delay: (Number(el.dataset.rvi) || 0) * 120,
-            easing: 'cubic-bezier(.7,0,.2,1)',
-            fill: 'forwards'
-          });
-          const reset = () => {
-            el.style.clipPath = '';
-            anim.cancel();
-          };
-          anim.finished.then(reset, () => {
-            el.style.clipPath = '';
-          });
-        }
+            delay: (revealOrder.get(el) ?? 0) * 120,
+            easing: 'cubic-bezier(.7,0,.2,1)'
+          }
+        )
       });
     });
 
@@ -42,40 +43,30 @@ export default function Motion() {
     const hills = il ? Array.from(il.querySelectorAll<SVGSVGElement>('[data-il-hills]')) : [];
     const ilLogo = il?.querySelector<HTMLElement>('[data-il-logo]') ?? null;
     const ilLine = il?.querySelector<SVGPolylineElement>('[data-il-line]') ?? null;
-    let ilLen = 0;
-    if (ilLine) {
-      ilLen = ilLine.getTotalLength();
-      ilLine.style.strokeDasharray = String(ilLen);
-      ilLine.style.strokeDashoffset = String(ilLen);
-    }
-    if (ilLogo) ilLogo.style.opacity = '0';
     if (il) {
       pending.push({
-        el: ilLine?.ownerSVGElement ?? il,
+        el: il,
         fn: () => {
           if (ilLine) {
-            const settle = () => {
-              ilLine.style.strokeDasharray = 'none';
-              ilLine.style.strokeDashoffset = '0';
-            };
-            ilLine
-              .animate([{ strokeDashoffset: ilLen }, { strokeDashoffset: 0 }], {
-                duration: 2200,
-                delay: 150,
-                easing: 'cubic-bezier(.6,0,.3,1)',
-                fill: 'forwards'
-              })
-              .finished.then(settle, settle);
+            const length = ilLine.getTotalLength();
+            play(
+              ilLine,
+              [
+                { strokeDasharray: String(length), strokeDashoffset: length },
+                { strokeDasharray: String(length), strokeDashoffset: 0 }
+              ],
+              { duration: 2200, delay: 150, easing: 'cubic-bezier(.6,0,.3,1)' }
+            );
           }
           if (ilLogo) {
-            ilLogo.animate(
+            play(
+              ilLogo,
               [
                 { opacity: 0, transform: 'translateY(24px)', filter: 'blur(8px)' },
                 { opacity: 1, transform: 'none', filter: 'blur(0)' }
               ],
-              { duration: 1100, delay: 1500, easing: EASE, fill: 'backwards' }
+              { duration: 1100, delay: 1500, easing: EASE }
             );
-            ilLogo.style.opacity = '';
           }
         }
       });
@@ -99,41 +90,38 @@ export default function Motion() {
       });
     });
 
-    const seen = new Set<HTMLElement>();
     targets.forEach(([el, i]) => {
-      if (seen.has(el)) return;
-      seen.add(el);
-      el.dataset.rvi = String(i);
-      if (top(el) <= window.innerHeight) return;
-      el.style.opacity = '0';
+      if (revealOrder.has(el)) return;
+      revealOrder.set(el, i);
+      if (clipTargets.has(el)) return;
       pending.push({
         el,
-        fn: () => {
-          el.animate(
-            [
-              { opacity: 0, transform: 'translateY(48px) scale(.98)' },
-              { opacity: 1, transform: 'none' }
-            ],
-            { duration: 900, delay: Math.min(i, 6) * 90, easing: EASE, fill: 'backwards' }
-          );
-          el.style.opacity = '';
-        }
+        fn: () => play(
+          el,
+          [
+            { opacity: 0, transform: 'translateY(48px) scale(.98)' },
+            { opacity: 1, transform: 'none' }
+          ],
+          { duration: 900, delay: Math.min(i, 6) * 90, easing: EASE }
+        )
       });
     });
 
     const parallax = Array.from(document.querySelectorAll<HTMLElement>('[data-px]'));
 
+    const revealNearby = (vh: number) => {
+      pending = pending.filter(({ el, fn }) => {
+        const top = el.getBoundingClientRect().top;
+        if (top >= vh + REVEAL_BUFFER) return true;
+        // Skip content that has already entered the viewport.
+        if (top >= vh) fn();
+        return false;
+      });
+    };
+
     const update = () => {
       const vh = window.innerHeight;
-
-      if (pending.length) {
-        const line = vh * 0.9;
-        pending = pending.filter((p) => {
-          if (top(p.el) >= line) return true;
-          p.fn();
-          return false;
-        });
-      }
+      revealNearby(vh);
 
       parallax.forEach((el) => {
         const r = el.parentElement!.getBoundingClientRect();
@@ -165,13 +153,7 @@ export default function Motion() {
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
-    update();
-
-    const flush = () => {
-      pending.forEach((p) => p.fn());
-      pending = [];
-    };
-    const fallback = window.setTimeout(flush, 15000);
+    revealNearby(window.innerHeight);
 
     const kb = document.querySelector<HTMLElement>('[data-kb]');
     const kbWatch = kb
@@ -180,12 +162,11 @@ export default function Motion() {
     if (kb) kbWatch?.observe(kb.parentElement ?? kb);
 
     return () => {
-      window.clearTimeout(fallback);
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       kbWatch?.disconnect();
-      flush();
+      running.forEach((animation) => animation.cancel());
     };
   }, []);
 

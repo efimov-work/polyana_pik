@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { asset } from '@/lib/asset';
-import { CONTACTS } from '@/lib/content';
 import HeroForm from './HeroForm';
+import SiteHeader from './SiteHeader';
 
 const step = (i: number) => ({ ['--i' as string]: i }) as CSSProperties;
 
@@ -39,23 +39,7 @@ export default function Hero() {
             'linear-gradient(180deg,rgba(14,19,17,.6) 0%,rgba(14,19,17,.1) 30%,rgba(14,19,17,.3) 55%,rgba(14,19,17,.94) 100%)'
         }}
       ></div>
-      <header
-        className="hero-in"
-        style={{
-          ...step(0),
-          position: 'relative',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 16,
-          padding: 'clamp(18px,2.5vw,28px) clamp(20px,4.5vw,64px)'
-        }}
-      >
-        <img src={asset('/logo.svg')} alt="Поляна Пик" width={121} height={73} style={{ height: 'clamp(30px,4vw,52px)', width: 'auto', display: 'block' }} />
-        <a className="phone-link" href={CONTACTS.phoneHref} style={{ fontSize: 'clamp(14px,1.2vw,16px)', fontWeight: 700, whiteSpace: 'nowrap' }}>
-          {CONTACTS.phone}
-        </a>
-      </header>
+      <SiteHeader section="home" />
       <div
         style={{
           position: 'relative',
@@ -105,7 +89,7 @@ export default function Hero() {
             Апартаменты <em style={{ color: '#F0B07E' }}>в Красной Поляне</em>
           </h1>
           <p className="hero-in" style={{ ...step(3), margin: '24px 0 0', maxWidth: 620, fontSize: 'clamp(17px,1.4vw,20px)', lineHeight: 1.5 }}>
-            Квартиры, пентхаусы и шале в комплексе под управлением Hilton. Отель сам сдаёт ваш апартамент и перечисляет доход.
+            Апартаменты, пентхаусы и шале в комплексе «Поляна Пик». Подберём лот для отдыха в горах или сдачи в аренду.
           </p>
         </div>
         <HeroForm />

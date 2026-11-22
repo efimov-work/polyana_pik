@@ -9,7 +9,7 @@ export default function Gallery() {
           Как выглядят <em style={{ color: '#F0B07E' }}>апартаменты</em>
         </h2>
         <div style={{ fontSize: 17, lineHeight: 1.6, color: '#B9BFB9', maxWidth: 560 }}>
-          Ремонт по стандартам Hilton, мебель и техника. Большие окна, дерево и спокойные цвета.
+          Отделка, мебель и встроенная техника. Большие окна, дерево и спокойные цвета.
         </div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gridAutoRows: 320, gap: 20 }}>

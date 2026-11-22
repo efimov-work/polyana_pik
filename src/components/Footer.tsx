@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { asset } from '@/lib/asset';
 import { COMPLEX, CONTACTS } from '@/lib/content';
 
@@ -27,7 +28,8 @@ export default function Footer() {
         </div>
         <div>
           Информация носит ознакомительный характер и не является публичной офертой (ст. 437 ГК РФ). Проектная декларация на сайте наш.дом.рф.
-          Застройщик: {COMPLEX.developer}.
+          Девелопер проекта: {COMPLEX.developer}.
+          <div style={{ marginTop: 12 }}><Link href="/guide">Гид покупателя</Link></div>
         </div>
       </div>
     </footer>

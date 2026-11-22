@@ -1,0 +1,80 @@
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+
+.hero {
+  padding-block: clamp(18px, 2.5vw, 28px);
+}
+
+.guide {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-block: 20px;
+  border-bottom: 1px solid rgba(244, 241, 236, .13);
+}
+
+.header > a:first-child {
+  justify-self: start;
+}
+
+.logo {
+  display: block;
+  height: clamp(34px, 4vw, 52px);
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(244, 241, 236, .3);
+  border-radius: 28px;
+  background: rgba(14, 19, 17, .84);
+}
+
+.nav a {
+  padding: 9px 14px;
+  border-radius: 22px;
+  color: #F4F1EC;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.nav a:hover {
+  background: #364139;
+}
+
+.nav a[aria-current] {
+  background: #F4F1EC;
+  color: #0E1311;
+}
+
+.phone {
+  justify-self: end;
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.header a:focus-visible {
+  outline: 2px solid #E39A62;
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
