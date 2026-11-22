@@ -1,2 +1,6 @@
-:HL["/polyana_pik/_next/static/chunks/2gv3wohtr4gb7.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"U5kGA2AQRJAlFrGmy9AKa"}
+:HL["/polyana_pik/_next/static/media/86f65e8637cc94e3-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/polyana_pik/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/polyana_pik/_next/static/media/a0b90fb4308ee44f-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/polyana_pik/_next/static/media/d076d52c211703f9-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/polyana_pik/_next/static/css/28d48e4a4e459591.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"QjxjQHcqohQpEWEWN4iDM"}
