@@ -1,5 +1,6 @@
 User-Agent: *
-Disallow: /
+Allow: /
+Disallow: /api/
 
 Host: https://efimov-work.github.io/polyana_pik
 Sitemap: https://efimov-work.github.io/polyana_pik/sitemap.xml

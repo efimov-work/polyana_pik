@@ -6,4 +6,4 @@
 :HL["/polyana_pik/_next/static/css/2cfdca6a2977c73a.css","style"]
 :HL["/polyana_pik/assets/hero.webp","image",{"imageSrcSet":"/polyana_pik/assets/hero-1200.webp 1200w, /polyana_pik/assets/hero.webp 2400w","imageSizes":"100vw","fetchPriority":"high"}]
 :HL["/polyana_pik/logo.svg","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"QjxjQHcqohQpEWEWN4iDM"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"2kZ4aOHBqX4hClnJikkt8"}

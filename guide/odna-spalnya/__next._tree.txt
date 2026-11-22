@@ -7,4 +7,4 @@
 :HL["/polyana_pik/_next/static/css/3fc14001b1ab326e.css","style"]
 :HL["/polyana_pik/logo.svg","image"]
 :HL["/polyana_pik/assets/guide/odna-spalnya.webp","image",{"fetchPriority":"high"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"guide","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"odna-spalnya","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"QjxjQHcqohQpEWEWN4iDM"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"guide","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"odna-spalnya","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"2kZ4aOHBqX4hClnJikkt8"}
