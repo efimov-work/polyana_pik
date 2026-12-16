@@ -2,15 +2,12 @@
 
 import { ViewTransition, type ReactNode } from 'react';
 
-const direction = {
-  'guide-forward': 'guide-forward',
-  'guide-back': 'guide-back',
-  default: 'none'
-};
+const pageMotion = { 'home-leave': 'from-home', default: 'page-swap' };
 
-export default function SectionTransition({ children }: { children: ReactNode }) {
+export default function SectionTransition({ children, home = false }: { children: ReactNode; home?: boolean }) {
+  const motion = home ? 'home-swap' : pageMotion;
   return (
-    <ViewTransition enter={direction} exit={direction} default="none">
+    <ViewTransition name={home ? 'home-content' : 'page-content'} share={motion} enter={motion} exit={motion} default="none">
       {children}
     </ViewTransition>
   );

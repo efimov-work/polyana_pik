@@ -1,5 +1,5 @@
 import { BASE_PATH } from './asset';
-import { COMPLEX, SERVICES } from './content';
+import { COMPLEX } from './content';
 
 export const DEFAULT_SITE_URL = 'http://localhost:3000';
 
@@ -12,7 +12,7 @@ export const NOINDEX = process.env.SITE_NOINDEX === '1' || siteOrigin() === DEFA
 
 export const TITLE = 'Поляна Пик: купить апартаменты в Красной Поляне';
 export const DESCRIPTION =
-  'Апартаменты, пентхаусы и шале в комплексе «Поляна Пик» на улице Защитников Кавказа, 77. Планировки, сервисы и условия покупки. Запросите свободные лоты и цены.';
+  'Апартаменты, пентхаусы и шале в комплексе «Поляна Пик» на улице Защитников Кавказа, 77. Планировки, сервисы и условия покупки.';
 
 export function siteOrigin(): string {
   const raw = (process.env.NEXT_PUBLIC_SITE_URL || '').trim();
@@ -70,12 +70,7 @@ export function buildJsonLd(): Record<string, unknown> {
           addressRegion: COMPLEX.region,
           addressLocality: COMPLEX.locality,
           streetAddress: COMPLEX.street
-        },
-        amenityFeature: SERVICES.map((name) => ({
-          '@type': 'LocationFeatureSpecification',
-          name,
-          value: true
-        }))
+        }
       }
     ]
   };

@@ -21,6 +21,7 @@ const staticExport = {
 };
 
 const nextConfig = {
+    env: { NEXT_PUBLIC_STATIC_EXPORT: STATIC_EXPORT ? '1' : '0' },
   reactStrictMode: true,
   poweredByHeader: false,
   ...(STATIC_EXPORT ? staticExport : server)

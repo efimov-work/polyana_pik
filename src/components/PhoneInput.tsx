@@ -8,9 +8,11 @@ type Props = {
   className?: string;
   placeholder?: string;
   label: string;
+  invalid?: boolean;
+  describedBy?: string;
 };
 
-export default function PhoneInput({ value, onChange, className, placeholder = '+7 (___) ___-__-__', label }: Props) {
+export default function PhoneInput({ value, onChange, className, placeholder = '+7 (___) ___-__-__', label, invalid, describedBy }: Props) {
   return (
     <input
       className={className}
@@ -21,6 +23,8 @@ export default function PhoneInput({ value, onChange, className, placeholder = '
       required
       maxLength={20}
       aria-label={label}
+      aria-invalid={invalid || undefined}
+      aria-describedby={describedBy}
       placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(nextPhone(value, e.target.value))}

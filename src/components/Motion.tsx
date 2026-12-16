@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 const EASE = 'cubic-bezier(.2,.7,.2,1)';
@@ -8,6 +9,8 @@ const REVEAL_BUFFER = 160;
 type Pending = { el: Element; fn: () => void };
 
 export default function Motion() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -90,19 +93,24 @@ export default function Motion() {
       });
     });
 
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+      targets.push([el, Number(el.dataset.reveal) || 0]);
+    });
+
     targets.forEach(([el, i]) => {
       if (revealOrder.has(el)) return;
       revealOrder.set(el, i);
       if (clipTargets.has(el)) return;
+      const subtle = el.hasAttribute('data-reveal');
       pending.push({
         el,
         fn: () => play(
           el,
           [
-            { opacity: 0, transform: 'translateY(48px) scale(.98)' },
+            { opacity: 0, transform: subtle ? 'translateY(16px)' : 'translateY(48px) scale(.98)' },
             { opacity: 1, transform: 'none' }
           ],
-          { duration: 900, delay: Math.min(i, 6) * 90, easing: EASE }
+          { duration: subtle ? 550 : 900, delay: Math.min(i, 3) * 65, easing: EASE }
         )
       });
     });
@@ -166,9 +174,10 @@ export default function Motion() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       kbWatch?.disconnect();
+      kb?.classList.remove('kb--paused');
       running.forEach((animation) => animation.cancel());
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

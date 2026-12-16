@@ -36,7 +36,7 @@ export default function HeroForm() {
       <div className="form-done" role="status" style={card}>
         <div style={title}>Заявка принята</div>
         <div style={{ fontSize: 15, lineHeight: 1.5, color: '#B9BFB9' }}>
-          Пришлём свободные лоты и цены на номер {phone}.
+          Пришлём свободные лоты и цены на номер {phone}.
         </div>
       </div>
     );
@@ -44,14 +44,14 @@ export default function HeroForm() {
 
   return (
     <form className="hero-in" onSubmit={onSubmit} aria-busy={status === 'sending'} noValidate style={{ ...card, ['--i' as string]: 4 }}>
-      <div style={title}>Пришлём свободные лоты и цены в MAX</div>
+      <div style={title}>Пришлём свободные лоты и цены в MAX</div>
       <PhoneInput className="input input--hero" label="Телефон" value={phone} onChange={setPhone} />
       <label className="hp" aria-hidden="true">
         <span>Сайт</span>
         <input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </label>
       <button type="submit" className="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Отправляем...' : 'Получить презентацию и цены'}
+        {status === 'sending' ? 'Отправляем…' : 'Получить презентацию и\u00A0цены'}
       </button>
       {status === 'error' && error ? (
         <p className="form-error" role="alert">

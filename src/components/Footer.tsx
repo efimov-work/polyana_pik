@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { asset } from '@/lib/asset';
-import { COMPLEX, CONTACTS } from '@/lib/content';
+import { CONTACTS } from '@/lib/content';
+import { navigation } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -27,9 +28,11 @@ export default function Footer() {
           </div>
         </div>
         <div>
-          Информация носит ознакомительный характер и не является публичной офертой (ст. 437 ГК РФ). Проектная декларация на сайте наш.дом.рф.
-          Девелопер проекта: {COMPLEX.developer}.
-          <div style={{ marginTop: 12 }}><Link href="/guide">Гид покупателя</Link></div>
+          <nav aria-label="Разделы сайта" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px' }}>
+            {navigation.map(({ path, label }) => <Link key={path} href={path}>{label}</Link>)}
+            <Link href="/site-map">Карта сайта</Link>
+            <Link href="/privacy">Обработка данных</Link>
+          </nav>
         </div>
       </div>
     </footer>

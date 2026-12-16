@@ -17,7 +17,7 @@ export default function Layouts() {
           <div>
             <div style={{ fontSize: 15, fontWeight: 600, color: '#A85E2A', marginBottom: 20 }}>Планировки</div>
             <h2 style={{ margin: 0, fontFamily: 'var(--fd)', fontWeight: 400, fontSize: 'clamp(36px,4.6vw,64px)', lineHeight: 1.05 }}>
-              6 планировок от 45,9 до 119 м²
+              6 планировок от 45,9 до 119 м²
             </h2>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontSize: 14, fontWeight: 600 }}>
@@ -71,7 +71,7 @@ export default function Layouts() {
                   color: '#7a746c'
                 }}
               >
-                планировка {l.area} м²
+                планировка {l.area} м²
               </div>
               <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>{l.title}</h3>
               <div style={{ fontSize: 15, lineHeight: 1.5, color: '#4f544f' }}>{l.desc}</div>
@@ -86,8 +86,8 @@ export default function Layouts() {
                   marginTop: 'auto'
                 }}
               >
-                <span style={{ fontSize: 14, color: '#4f544f' }}>Цена по запросу</span>
-                <button type="button" className="price-btn" onClick={() => askPrice(`Планировка ${l.area} м², ${l.title.toLowerCase()}`)}>
+                <span style={{ fontSize: 14, color: '#4f544f' }}>Цена по запросу</span>
+                <button type="button" className="price-btn" onClick={() => askPrice(`Планировка ${l.area} м², ${l.title.toLowerCase()}`)}>
                   Узнать цену
                 </button>
               </div>

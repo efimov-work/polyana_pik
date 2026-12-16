@@ -26,7 +26,7 @@ export default function Hero() {
           src={asset('/assets/hero.webp')}
           srcSet={`${asset('/assets/hero-1200.webp')} 1200w, ${asset('/assets/hero.webp')} 2400w`}
           sizes="100vw"
-          alt="Комплекс апартаментов «Поляна Пик» на фоне гор Красной Поляны"
+          alt="Комплекс апартаментов «Поляна Пик» на фоне гор Красной Поляны"
           fetchPriority="high"
           decoding="async"
         />
@@ -71,7 +71,7 @@ export default function Hero() {
             }}
           >
             <span className="pulse" style={{ width: 8, height: 8, borderRadius: '50%', background: '#E39A62', flexShrink: 0 }}></span>
-            Рассрочка 0% до 3 лет, взнос 15%
+            Рассрочка 0% до 3 лет, взнос 15%
           </div>
           <h1
             className="hero-in"
@@ -86,10 +86,10 @@ export default function Hero() {
               textWrap: 'balance'
             }}
           >
-            Апартаменты <em style={{ color: '#F0B07E' }}>в Красной Поляне</em>
+            Апартаменты <em style={{ color: '#F0B07E' }}>в Красной Поляне</em>
           </h1>
           <p className="hero-in" style={{ ...step(3), margin: '24px 0 0', maxWidth: 620, fontSize: 'clamp(17px,1.4vw,20px)', lineHeight: 1.5 }}>
-            Апартаменты, пентхаусы и шале в комплексе «Поляна Пик». Подберём лот для отдыха в горах или сдачи в аренду.
+            Апартаменты, пентхаусы и шале в комплексе «Поляна Пик». Подберём лот для отдыха в горах или сдачи в аренду.
           </p>
         </div>
         <HeroForm />

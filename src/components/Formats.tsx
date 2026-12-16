@@ -8,7 +8,7 @@ export default function Formats() {
         <h2 style={{ margin: 0, fontFamily: 'var(--fd)', fontWeight: 400, fontSize: 'clamp(36px,4.6vw,64px)', lineHeight: 1.05 }}>
           Что можно <em style={{ color: '#F0B07E' }}>купить</em>
         </h2>
-        <div style={{ maxWidth: 380, fontSize: 16, lineHeight: 1.55, color: '#B9BFB9' }}>Для себя, под сдачу или под свой бизнес.</div>
+        <div style={{ maxWidth: 380, fontSize: 16, lineHeight: 1.55, color: '#B9BFB9' }}>Для себя, под сдачу или под свой бизнес.</div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: 20 }}>
         {FORMATS.map((f) => (

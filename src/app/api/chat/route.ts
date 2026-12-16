@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { CHAT } from '@/lib/chat';
 import { isPhone } from '@/lib/contact';
 import { multiLine, oneLine, readJson } from '@/lib/server/http';
+import { recordLead, recordUndelivered, type Lead } from '@/lib/server/leadStore';
 import { allow, clientKey } from '@/lib/server/rateLimit';
 import { esc, sendToOwner, telegramConfigured } from '@/lib/server/telegram';
 
@@ -63,10 +64,21 @@ export async function POST(req: Request) {
   }
 
   const phone = oneLine(String(body.phone || ''), 40);
-  const message = format(session, oneLine(String(body.page || ''), 200), text, multiLine(String(body.reply || ''), 1500), isPhone(phone) ? phone : '');
+  const lead: Lead | null = isPhone(phone)
+    ? { phone, name: '', purpose: '', interest: text, form: 'chat', at: new Date().toISOString() }
+    : null;
+
+  if (lead && !(await recordLead(lead))) {
+    return NextResponse.json({ ok: false, error: 'storage_unavailable' }, { status: 503 });
+  }
+
+  const message = format(session, oneLine(String(body.page || ''), 200), text, multiLine(String(body.reply || ''), 1500), lead?.phone ?? '');
 
   const delivered = telegramConfigured() ? (await sendToOwner(message, { html: true })) !== null : false;
-  if (!delivered) console.error('chat not delivered to telegram', JSON.stringify({ session, phone }));
+  if (!delivered) {
+    if (lead) await recordUndelivered(lead);
+    console.error('chat not delivered to telegram', { session, hasPhone: Boolean(lead) });
+  }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, accepted: Boolean(lead) });
 }

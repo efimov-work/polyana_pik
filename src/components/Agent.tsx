@@ -29,10 +29,10 @@ export default function Agent() {
           <div>
             <div style={{ fontSize: 15, fontWeight: 600, color: '#A85E2A' }}>Консультация</div>
             <h2 style={{ margin: '16px 0 0', fontFamily: 'var(--fd)', fontWeight: 400, fontSize: 'clamp(36px,4.4vw,60px)', lineHeight: 1.05 }}>
-              Покажем комплекс вживую или по видео
+              Покажем комплекс вживую или по видео
             </h2>
             <div style={{ marginTop: 16, fontSize: 17, lineHeight: 1.55, color: '#4f544f', maxWidth: 520 }}>
-              Расскажем, какие лоты свободны и сколько можно получать со сдачи. Пришлём прайс.
+              Расскажем, какие лоты свободны и сколько можно получать со сдачи. Пришлём прайс.
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

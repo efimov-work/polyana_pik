@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { NOINDEX, siteUrl } from '@/lib/seo';
-import { articles, articlePath, GUIDE_PATH } from '@/lib/guide';
+import { articles, articlePath } from '@/lib/guide';
+import { navigation } from '@/lib/site';
 import { guideCover } from '@/lib/guide/images';
 import { guideUrl } from './guide/metadata';
 
@@ -18,7 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [`${siteUrl()}/assets/hero.webp`, `${siteUrl()}/opengraph-image.jpg`, `${siteUrl()}/logo.png`]
     },
-    { url: guideUrl(GUIDE_PATH) },
+    ...navigation.map(({ path }) => ({ url: guideUrl(path) })),
+    { url: guideUrl('/site-map') },
+    { url: guideUrl('/privacy') },
     ...articles.map((article) => ({
       url: guideUrl(articlePath(article.slug)),
       images: [`${siteUrl()}${guideCover(article.slug).path}`]

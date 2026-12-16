@@ -9,6 +9,7 @@ export const topics = {
 } as const;
 
 export const sources = {
+  egrul: { label: 'Выписка из ЕГРЮЛ на сайте ФНС', url: 'https://egrul.nalog.ru/' },
   project: { label: 'Сайт проекта «Поляна Пик»', url: 'https://polyanapeak.ru/' },
   brochure: { label: 'Архивная презентация комплекса', url: 'https://polyanapeak.ru/polyana-peak.pdf' },
   developer: { label: 'PARADE Development', url: 'https://parade-development.ru/' },

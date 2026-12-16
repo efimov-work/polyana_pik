@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { isPhone, phoneDigits } from '@/lib/contact';
 import { PURPOSES } from '@/lib/content';
+import { findPlan, planId } from '@/lib/guide/images';
 import { oneLine, readJson } from '@/lib/server/http';
 import { recordLead, recordUndelivered, type Lead } from '@/lib/server/leadStore';
 import { allow, clientKey } from '@/lib/server/rateLimit';
@@ -14,6 +15,9 @@ type Body = {
   phone?: string;
   purpose?: string;
   interest?: string;
+  requestType?: string;
+  planId?: string;
+  preferredTime?: string;
   form?: string;
   website?: string;
 };
@@ -23,7 +27,7 @@ const HOUR = 60 * MINUTE;
 
 const FORMS: Record<string, string> = {
   hero: 'первый экран, презентация и цены',
-  agent: 'консультация, прайс и расчёт дохода'
+  agent: 'контакты, цены и запись на просмотр'
 };
 
 function format(lead: Lead): string {
@@ -35,9 +39,12 @@ function format(lead: Lead): string {
     `<b>Телефон:</b> <code>${esc(lead.phone)}</code>`,
     row('Цель', lead.purpose),
     row('Интерес', lead.interest),
+    lead.requestType ? row('Запрос', lead.requestType === 'viewing' ? 'Просмотр' : 'Цены и наличие') : '',
+    lead.plan ? row('Планировка', lead.plan) : '',
+    lead.preferredTime ? row('Удобное время', lead.preferredTime) : '',
     '',
     row('Форма', FORMS[lead.form] || lead.form)
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 
 export async function POST(req: Request) {
@@ -73,17 +80,25 @@ export async function POST(req: Request) {
 
   const purpose = String(body.purpose || '');
   const form = String(body.form || '');
+  const requestType = body.requestType === 'viewing' || body.requestType === 'price' ? body.requestType : undefined;
+  const plan = findPlan(typeof body.planId === 'string' ? body.planId : null);
 
   const lead: Lead = {
     name: oneLine(String(body.name || ''), 200),
     phone,
     purpose: (PURPOSES as readonly string[]).includes(purpose) ? purpose : '',
     interest: oneLine(String(body.interest || ''), 200),
-    form: form in FORMS ? form : '',
+    form: Object.hasOwn(FORMS, form) ? form : '',
+    requestType,
+    plan: plan?.label,
+    planId: plan ? planId(plan.path) : undefined,
+    preferredTime: requestType === 'viewing' ? oneLine(String(body.preferredTime || ''), 100) : undefined,
     at: new Date().toISOString()
   };
 
-  await recordLead(lead);
+  if (!(await recordLead(lead))) {
+    return NextResponse.json({ ok: false, error: 'storage_unavailable' }, { status: 503 });
+  }
 
   const delivered = telegramConfigured()
     ? (await sendToOwner(format(lead), { html: true })) !== null
@@ -91,7 +106,7 @@ export async function POST(req: Request) {
 
   if (!delivered) {
     await recordUndelivered(lead);
-    console.error('lead not delivered to telegram', JSON.stringify({ phone: lead.phone, at: lead.at }));
+    console.error('lead not delivered to telegram', { at: lead.at });
   }
 
   return NextResponse.json({ ok: true });

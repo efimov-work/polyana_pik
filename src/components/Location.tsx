@@ -17,7 +17,7 @@ export default function Location() {
     >
       <Photo
         src={asset('/assets/map.webp')}
-        alt="Генплан комплекса «Поляна Пик» с высоты"
+        alt="Генплан комплекса «Поляна Пик» с высоты"
         clip={24}
         style={{ minHeight: 'clamp(320px,40vw,600px)', borderRadius: 24 }}
       >

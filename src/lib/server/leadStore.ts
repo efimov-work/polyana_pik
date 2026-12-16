@@ -12,19 +12,25 @@ export type Lead = {
   interest: string;
   form: string;
   at: string;
+  requestType?: 'price' | 'viewing';
+  plan?: string;
+  planId?: string;
+  preferredTime?: string;
 };
 
-async function append(file: string, lead: Lead): Promise<void> {
+async function append(file: string, lead: Lead): Promise<boolean> {
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
     await fs.appendFile(file, JSON.stringify(lead) + '\n', 'utf8');
+    return true;
   } catch (e) {
-    console.error('lead store failed', file, e, JSON.stringify(lead));
+    console.error('lead store failed', file, e);
+    return false;
   }
 }
 
-export async function recordLead(lead: Lead): Promise<void> {
-  await append(LEADS_FILE, lead);
+export function recordLead(lead: Lead): Promise<boolean> {
+  return append(LEADS_FILE, lead);
 }
 
 export async function recordUndelivered(lead: Lead): Promise<void> {

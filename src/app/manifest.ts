@@ -6,7 +6,7 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Поляна Пик: апартаменты в Красной Поляне',
+    name: 'Поляна Пик: апартаменты в Красной Поляне',
     short_name: SITE_NAME,
     description: DESCRIPTION,
     lang: 'ru',

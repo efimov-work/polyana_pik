@@ -4,7 +4,7 @@ import { SERVICES } from '@/lib/content';
 export default function Infrastructure() {
   return (
     <section data-section="infrastructure" data-clip="0" style={{ position: 'relative', background: '#1b2420', overflow: 'hidden' }}>
-      <img className="cover" src={asset('/assets/infrastructure.webp')} alt="Бассейн с панорамными окнами и видом на горы" loading="lazy" decoding="async" />
+      <img className="cover" src={asset('/assets/infrastructure.webp')} alt="Бассейн с панорамными окнами и видом на горы" loading="lazy" decoding="async" />
       <div style={{ position: 'absolute', inset: 0, background: 'rgba(14,19,17,.84)' }}></div>
       <div
         style={{
@@ -20,10 +20,10 @@ export default function Infrastructure() {
         <div>
           <div style={{ fontSize: 15, fontWeight: 600, color: '#E39A62', marginBottom: 24 }}>Инфраструктура</div>
           <h2 style={{ margin: 0, fontFamily: 'var(--fd)', fontWeight: 400, fontSize: 'clamp(36px,4.6vw,64px)', lineHeight: 1.05 }}>
-            12 сервисов <em style={{ color: '#F0B07E' }}>на территории</em>
+            12 сервисов <em style={{ color: '#F0B07E' }}>на территории</em>
           </h2>
           <p style={{ margin: '24px 0 0', fontSize: 17, lineHeight: 1.6, color: '#E8E3DB', maxWidth: 480 }}>
-            Уборкой, ремонтом и поиском арендаторов занимается управляющая компания.
+            Уборкой, ремонтом и поиском арендаторов занимается управляющая компания.
           </p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,240px),1fr))', columnGap: 48 }}>

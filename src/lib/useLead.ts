@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { asset } from './asset';
 import { isPhone } from './contact';
 import { CONTACTS } from './content';
+import type { RequestType } from './interest';
 
 export type LeadStatus = 'idle' | 'sending' | 'success' | 'error';
 
@@ -13,6 +14,9 @@ export type LeadFields = {
   name?: string;
   purpose?: string;
   interest?: string;
+  requestType?: RequestType;
+  planId?: string;
+  preferredTime?: string;
   website?: string;
 };
 

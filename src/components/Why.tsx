@@ -19,8 +19,8 @@ export default function Why() {
       <div>
         <div style={{ fontSize: 15, fontWeight: 600, color: '#E39A62', marginBottom: 24 }}>Почему сейчас</div>
         <h2 style={{ margin: 0, fontFamily: 'var(--fd)', fontWeight: 400, fontSize: 'clamp(34px,4.4vw,60px)', lineHeight: 1.08, textWrap: 'balance' }}>
-          Апартаменты с гостиничной инфраструктурой можно купить{' '}
-          <em style={{ color: '#F0B07E' }}>в собственность</em>
+          Апартаменты с гостиничной инфраструктурой можно купить{' '}
+          <em style={{ color: '#F0B07E' }}>в собственность</em>
         </h2>
         <div style={{ marginTop: 48, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,220px),1fr))', gap: '36px 48px' }}>
           {REASONS.map((r) => (
@@ -34,13 +34,13 @@ export default function Why() {
       <div style={{ position: 'relative', width: '100%', aspectRatio: '4/5', maxHeight: 820, minHeight: 420 }}>
         <Photo
           src={asset('/assets/why-main.webp')}
-          alt="Корпуса комплекса «Поляна Пик» и въездная группа"
+          alt="Корпуса комплекса «Поляна Пик» и въездная группа"
           parallax={-0.06}
           style={{ position: 'absolute', right: 0, top: 0, width: '80%', height: '78%', borderRadius: 24 }}
         />
         <Photo
           src={asset('/assets/why-terrace.webp')}
-          alt="Фасад корпуса с террасами среди сосен"
+          alt="Фасад корпуса с террасами среди сосен"
           parallax={0.08}
           style={{ position: 'absolute', left: 0, bottom: 0, width: '52%', height: '48%', borderRadius: 24, border: '8px solid #0E1311' }}
         />
@@ -58,7 +58,7 @@ export default function Why() {
         >
           <div style={{ fontSize: 13, fontWeight: 600, color: '#6b5a4c' }}>Каждый апартамент</div>
           <div style={{ marginTop: 6, fontFamily: 'var(--fd)', fontSize: 'clamp(18px,1.8vw,24px)', lineHeight: 1.15 }}>
-            Подогреваемая терраса с видом на горы
+            Подогреваемая терраса с видом на горы
           </div>
         </div>
       </div>
