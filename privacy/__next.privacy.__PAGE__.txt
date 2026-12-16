@@ -1,0 +1,46 @@
+1:"$Sreact.fragment"
+2:I[9945,["668","static/chunks/668-f8a3cc52ccfb5ef5.js","945","static/chunks/945-b0fde3d42bbc511b.js","877","static/chunks/app/privacy/page-552fa49247cb05de.js"],"default"]
+3:I[7099,["668","static/chunks/668-f8a3cc52ccfb5ef5.js","945","static/chunks/945-b0fde3d42bbc511b.js","877","static/chunks/app/privacy/page-552fa49247cb05de.js"],""]
+4:I[6847,[],"OutletBoundary"]
+5:"$Sreact.suspense"
+9:I[6847,[],"ViewportBoundary"]
+a:I[6847,[],"MetadataBoundary"]
+:HL["/polyana_pik/_next/static/css/c85fc910fb839846.css","style"]
+8:X
+21:X
+21:C
+0:{"buildId":"guRWaCv1CTK81iQdtLgib","data":[{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{"section":"privacy"}],["$","main",null,{"className":"site_shell__NY2Tz","children":[["$","nav",null,{"className":"site_breadcrumbs__tf147","aria-label":"Путь по сайту","children":[["$","$L3",null,{"href":"/","children":"Главная"}],["$","span",null,{"aria-hidden":"true","children":"/"}],["$","span",null,{"aria-current":"page","children":"Обработка данных"}]]}],["$","header",null,{"className":"site_intro__bRMiP","children":["$","h1",null,{"children":"Обработка данных заявки"}]}],["$","section",null,{"children":[["$","h2",null,{"children":"Что отправляется"}],["$","p",null,{"children":"В заявке сохраняются номер телефона и сведения, которые вы добавили в форму: имя, цель покупки, комментарий или удобное время просмотра. Если вы запросили цену определённой планировки, её название сохраняется вместе с заявкой."}],["$","p",null,{"children":"Чат отправляет введённые сообщения. Когда в сообщении есть номер телефона, сайт сохраняет заявку с номером и текстом сообщения."}]]}],["$","section",null,{"className":"site_section__kyPhL","children":[["$","h2",null,{"children":"Для чего нужны данные"}],["$","p",null,{"children":"Номер и содержание заявки нужны, чтобы ответить на вопрос, сообщить цены и наличие или согласовать просмотр. Заявки сохраняются на сервере. При настроенной отправке уведомления о заявках и переписке поступают в Telegram."}]]}],["$","section",null,{"className":"site_section__kyPhL","children":[["$","h2",null,{"children":"Вопросы о заявке"}],["$","p",null,{"children":["По вопросам обработки данных или удаления заявки свяжитесь с отделом продаж по номеру ",["$","a",null,{"href":"tel:+79255050503","children":"+7 (925) 505-05-03"}],"."]}]]}]]}],["$","footer",null,{"data-section":"footer","style":{"borderTop":"1px solid rgba(244,241,236,.12)"},"children":["$","div",null,{"style":{"maxWidth":1440,"margin":"0 auto","padding":"40px clamp(20px,4.5vw,64px) 56px","display":"grid","gridTemplateColumns":"repeat(auto-fit,minmax(min(100%,300px),1fr))","gap":"32px 64px","fontSize":13,"lineHeight":1.6,"color":"#8E958F"},"children":[["$","div",null,{"children":[["$","img",null,{"src":"/polyana_pik/logo.svg","alt":"Поляна Пик","width":121,"height":73,"loading":"lazy","decoding":"async","style":{"height":40,"width":"auto","display":"block"}}],["$","div",null,{"style":{"marginTop":12},"children":["$","a",null,{"className":"phone-link","href":"tel:+79255050503","children":"+7 (925) 505-05-03"}]}]]}],["$","div",null,{"children":["$","nav",null,{"aria-label":"Разделы сайта","style":{"display":"flex","flexWrap":"wrap","gap":"8px 16px"},"children":[[["$","$L3","/apartments",{"href":"/apartments","children":"Каталог"}],["$","$L3","/purchase",{"href":"/purchase","children":"Условия покупки"}],["$","$L3","/complex",{"href":"/complex","children":"О комплексе"}],["$","$L3","/guide",{"href":"/guide","children":"Гид покупателя"}],["$","$L3","/contacts",{"href":"/contacts","children":"Контакты"}]],["$","$L3",null,{"href":"/site-map","children":"Карта сайта"}],["$","$L3",null,{"href":"/privacy","children":"Обработка данных"}]]}]}]]}]}]],[["$","link","0",{"rel":"stylesheet","href":"/polyana_pik/_next/static/css/c85fc910fb839846.css","precedence":"next"}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0E1311"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Обработка данных заявки | Поляна Пик"}],["$","meta","1",{"name":"description","content":"Какие данные отправляются через форму и чат «Поляна Пик»."}],["$","meta","2",{"name":"application-name","content":"Поляна Пик"}],["$","link","3",{"rel":"manifest","href":"/polyana_pik/manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","6",{"name":"category","content":"real estate"}],["$","link","7",{"rel":"canonical","href":"https://efimov-work.github.io/polyana_pik/privacy/"}],["$","meta","8",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c"]}]}]}],"$L1d"]}],"isPartial":"$@1e","staleTime":"$8","varyParams":null},{"rsc":"$L1f","isPartial":"$@20","staleTime":"$8","varyParams":"$21"},{"rsc":"$L22","isPartial":"$@23","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@24","rootVaryParams":null,"needsRuntimeRequest":"$@25"}
+26:I[1086,[],"IconMark"]
+27:I[422,[],""]
+28:I[6572,[],""]
+:HL["/polyana_pik/_next/static/css/6fbee8b6ca8d5360.css","style"]
+6:null
+b:["$","meta","9",{"property":"og:title","content":"Обработка данных заявки"}]
+c:["$","meta","10",{"property":"og:description","content":"Какие данные отправляются через форму и чат «Поляна Пик»."}]
+d:["$","meta","11",{"property":"og:url","content":"https://efimov-work.github.io/polyana_pik/privacy/"}]
+e:["$","meta","12",{"property":"og:site_name","content":"Поляна Пик"}]
+f:["$","meta","13",{"property":"og:locale","content":"ru_RU"}]
+10:["$","meta","14",{"property":"og:image","content":"https://efimov-work.github.io/polyana_pik/assets/guide/guide.webp"}]
+11:["$","meta","15",{"property":"og:image:alt","content":"Визуализация корпусов «Поляна Пик» на фоне гор"}]
+12:["$","meta","16",{"property":"og:type","content":"website"}]
+13:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+14:["$","meta","18",{"name":"twitter:title","content":"Обработка данных заявки"}]
+15:["$","meta","19",{"name":"twitter:description","content":"Какие данные отправляются через форму и чат «Поляна Пик»."}]
+16:["$","meta","20",{"name":"twitter:image","content":"https://efimov-work.github.io/polyana_pik/assets/guide/guide.webp"}]
+17:["$","meta","21",{"name":"twitter:image:alt","content":"Визуализация корпусов «Поляна Пик» на фоне гор"}]
+18:["$","link","22",{"rel":"icon","href":"/polyana_pik/favicon.ico?6177b0614386c56a","type":"image/x-icon","sizes":"48x48"}]
+19:["$","link","23",{"rel":"icon","href":"/polyana_pik/icon.png?8d08c2515de1e730","type":"image/png","sizes":"512x512"}]
+1a:["$","link","24",{"rel":"icon","href":"/polyana_pik/icon.svg?a454cd953d78a910","type":"image/svg+xml","sizes":"any"}]
+1b:["$","link","25",{"rel":"apple-touch-icon","href":"/polyana_pik/apple-icon.png?c81943fede1f4397","type":"image/png","sizes":"180x180"}]
+1c:["$","$L26","26",{}]
+1d:["$","meta",null,{"name":"next-size-adjust","content":""}]
+1f:["$","$1","c",{"children":[null,["$","$L27",null,{"parallelRouterKey":"children","template":["$","$L28",null,{}]}]]}]
+22:["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/polyana_pik/_next/static/css/6fbee8b6ca8d5360.css","precedence":"next"}]],["$","html",null,{"lang":"ru","className":"__variable_3c2deb __variable_329d1c","children":["$","body",null,{"children":["$","$L27",null,{"parallelRouterKey":"children","template":["$","$L28",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}]
+8:300
+25:true
+8:C
+24:0
+1e:"$undefined"
+20:"$undefined"
+23:"$undefined"
+7:"$undefined"
